@@ -1,0 +1,181 @@
+local KEYSYSTEM_KEY = "stealcore"  -- Official key
+local DISCORD_LINK = "https://discord.gg/WMUsDBDT8"  -- Official Discord
+
+local function showKeyPrompt()
+    local player = game.Players.LocalPlayer
+    local gui = Instance.new("ScreenGui")
+    gui.Name = "cores  KEYSYSTEM"
+    gui.ResetOnSpawn = false
+    gui.Parent = player.PlayerGui
+
+    -- Main Frame (Larger, Clean)
+    local frame = Instance.new("Frame")
+    frame.Size = UDim2.new(0, 380, 0, 220)
+    frame.Position = UDim2.new(0.5, -190, 0.5, -110)
+    frame.BackgroundColor3 = Color3.fromRGB(10, 10, 25)
+    frame.BorderSizePixel = 0
+    frame.Active = true
+    frame.Draggable = true
+    frame.Parent = gui
+
+    -- Aurora Gradient
+    local gradient = Instance.new("UIGradient")
+    gradient.Color = ColorSequence.new{
+        ColorSequenceKeypoint.new(0, Color3.fromRGB(15, 5, 40)),
+        ColorSequenceKeypoint.new(0.5, Color3.fromRGB(10, 20, 60)),
+        ColorSequenceKeypoint.new(1, Color3.fromRGB(5, 35, 50))
+    }
+    gradient.Rotation = 135
+    gradient.Parent = frame
+
+    -- Neon Glow Border
+    local glowStroke = Instance.new("UIStroke")
+    glowStroke.Color = Color3.fromRGB(100, 200, 255)
+    glowStroke.Thickness = 4
+    glowStroke.Transparency = 0.4
+    glowStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+    glowStroke.Parent = frame
+
+    local corner = Instance.new("UICorner")
+    corner.CornerRadius = UDim.new(0, 18)
+    corner.Parent = frame
+
+    -- Title
+    local title = Instance.new("TextLabel")
+    title.Size = UDim2.new(1, 0, 0, 50)
+    title.BackgroundTransparency = 1
+    title.Text = "coreshub KEYSYSTEM"
+    title.TextColor3 = Color3.fromRGB(180, 240, 255)
+    title.Font = Enum.Font.GothamBold
+    title.TextSize = 24
+    title.TextStrokeTransparency = 0.6
+    title.TextStrokeColor3 = Color3.fromRGB(0, 150, 255)
+    title.Parent = frame
+
+    -- Input Box
+    local input = Instance.new("TextBox")
+    input.Size = UDim2.new(0.88, 0, 0, 45)
+    input.Position = UDim2.new(0.06, 0, 0.3, 0)
+    input.BackgroundColor3 = Color3.fromRGB(15, 25, 45)
+    input.TextColor3 = Color3.fromRGB(200, 240, 255)
+    input.PlaceholderText = "Enter key to unlock..."
+    input.PlaceholderColor3 = Color3.fromRGB(120, 180, 220)
+    input.Font = Enum.Font.Gotham
+    input.TextSize = 17
+    input.ClearTextOnFocus = true
+    input.Parent = frame
+
+    local inputCorner = Instance.new("UICorner")
+    inputCorner.CornerRadius = UDim.new(0, 12)
+    inputCorner.Parent = input
+
+    local inputStroke = Instance.new("UIStroke")
+    inputStroke.Color = Color3.fromRGB(80, 180, 255)
+    inputStroke.Thickness = 2.5
+    inputStroke.Parent = input
+
+    -- Get Key Button
+    local getKeyBtn = Instance.new("TextButton")
+    getKeyBtn.Size = UDim2.new(0.42, 0, 0, 45)
+    getKeyBtn.Position = UDim2.new(0.06, 0, 0.65, 0)
+    getKeyBtn.BackgroundColor3 = Color3.fromRGB(100, 50, 200)
+    getKeyBtn.Text = "GET KEY"
+    getKeyBtn.TextColor3 = Color3.fromRGB(220, 255, 255)
+    getKeyBtn.Font = Enum.Font.GothamBold
+    getKeyBtn.TextSize = 16
+    getKeyBtn.Parent = frame
+
+    local getKeyCorner = Instance.new("UICorner")
+    getKeyCorner.CornerRadius = UDim.new(0, 12)
+    getKeyCorner.Parent = getKeyBtn
+
+    local getKeyStroke = Instance.new("UIStroke")
+    getKeyStroke.Color = Color3.fromRGB(150, 100, 255)
+    getKeyStroke.Thickness = 2
+    getKeyStroke.Parent = getKeyBtn
+
+    -- Submit Key Button
+    local submitBtn = Instance.new("TextButton")
+    submitBtn.Size = UDim2.new(0.42, 0, 0, 45)
+    submitBtn.Position = UDim2.new(0.52, 0, 0.65, 0)
+    submitBtn.BackgroundColor3 = Color3.fromRGB(0, 180, 140)
+    submitBtn.Text = "SUBMIT KEY"
+    submitBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    submitBtn.Font = Enum.Font.GothamBold
+    submitBtn.TextSize = 16
+    submitBtn.Parent = frame
+
+    local submitCorner = Instance.new("UICorner")
+    submitCorner.CornerRadius = UDim.new(0, 12)
+    submitCorner.Parent = submitBtn
+
+    local submitStroke = Instance.new("UIStroke")
+    submitStroke.Color = Color3.fromRGB(0, 255, 180)
+    submitStroke.Thickness = 2
+    submitStroke.Parent = submitBtn
+
+    -- Status Label
+    local status = Instance.new("TextLabel")
+    status.Size = UDim2.new(1, 0, 0, 30)
+    status.Position = UDim2.new(0, 0, 0.88, 0)
+    status.BackgroundTransparency = 1
+    status.Text = "Join Discord for key!"
+    status.TextColor3 = Color3.fromRGB(150, 200, 255)
+    status.Font = Enum.Font.Gotham
+    status.TextSize = 15
+    status.Parent = frame
+
+    -- Hover Effects
+    getKeyBtn.MouseEnter:Connect(function()
+        getKeyBtn.BackgroundColor3 = Color3.fromRGB(130, 70, 230)
+    end)
+    getKeyBtn.MouseLeave:Connect(function()
+        getKeyBtn.BackgroundColor3 = Color3.fromRGB(100, 50, 200)
+    end)
+
+    submitBtn.MouseEnter:Connect(function()
+        submitBtn.BackgroundColor3 = Color3.fromRGB(0, 200, 160)
+    end)
+    submitBtn.MouseLeave:Connect(function()
+        submitBtn.BackgroundColor3 = Color3.fromRGB(0, 180, 140)
+    end)
+
+    -- Get Key Action
+    getKeyBtn.MouseButton1Click:Connect(function()
+        setclipboard(DISCORD_LINK)
+        status.Text = "Discord link copied! Join for key."
+        status.TextColor3 = Color3.fromRGB(100, 255, 150)
+        task.wait(2)
+        status.Text = "Paste key & submit."
+        status.TextColor3 = Color3.fromRGB(150, 200, 255)
+    end)
+
+    -- Submit Key Action
+    local valid = false
+    submitBtn.MouseButton1Click:Connect(function()
+        if input.Text:lower() == KEYSYSTEM_KEY then
+            status.Text = "KEY ACCEPTED! Loading HOKALAZA..."
+            status.TextColor3 = Color3.fromRGB(100, 255, 100)
+            task.wait(1.2)
+            gui:Destroy()
+            valid = true
+        else
+            status.Text = "INVALID KEY!"
+            status.TextColor3 = Color3.fromRGB(255, 100, 100)
+            input.Text = ""
+            task.wait(1.5)
+            status.Text = "Try again or get key from Discord."
+            status.TextColor3 = Color3.fromRGB(150, 200, 255)
+        end
+    end)
+
+    repeat task.wait() until valid
+end
+
+showKeyPrompt()
+-- =====================================================
+
+-- [MAIN SCRIPT - HOKALAZA AUTO-FARM]
+
+
+loadstring(game:HttpGet("https://raw.githubusercontent.com/tienkhanh1/spicy/main/Chilli.lua"))()
